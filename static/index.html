@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Dashboard</title>
+
+  <!-- Lightweight Charts v4 (UMD) -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+
+  <!-- Socket.IO client -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== TOP TOOLBAR ===== -->
+<header class="toolbar">
+  <div class="toolbar-left">
+    <span class="logo">📈 TradingDash</span>
+    <label class="toolbar-label">Charts:
+      <select id="chartCountSelect">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="4" selected>4</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+      </select>
+    </label>
+  </div>
+  <div class="toolbar-right">
+    <span id="globalStatus" class="status-dot disconnected" title="Hyperliquid connection"></span>
+    <span class="status-label">Live</span>
+    <button id="debugToggleBtn" class="btn-secondary" onclick="toggleDebugConsole()">Debug</button>
+  </div>
+</header>
+
+<!-- ===== CHART GRID ===== -->
+<main id="chartGrid" class="chart-grid"></main>
+
+<!-- ===== DEBUG CONSOLE ===== -->
+<section id="debugConsole" class="debug-console hidden">
+  <div class="debug-header">
+    <span>Debug Console</span>
+    <button onclick="clearDebugLog()">Clear</button>
+  </div>
+  <div id="debugLog" class="debug-log"></div>
+</section>
+
+<!-- ===== FULLSCREEN OVERLAY ===== -->
+<div id="fullscreenOverlay" class="fullscreen-overlay hidden"></div>
+
+<!-- ===== ALERT MODAL ===== -->
+<div id="alertModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Set Price Alert</h3>
+    <label>Target Price: <input id="alertPriceInput" type="number" step="any" placeholder="e.g. 50000" /></label>
+    <div class="modal-actions">
+      <button id="alertSaveBtn" class="btn-primary">Save</button>
+      <button onclick="closeAlertModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
